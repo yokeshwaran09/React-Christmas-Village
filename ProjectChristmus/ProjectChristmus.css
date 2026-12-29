@@ -1,0 +1,398 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #07152e;
+  color: white;
+}
+
+.village {
+  min-height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #07152e, #102d4c, #07152e);
+  position: relative;
+}
+
+/* Navbar */
+
+.navbar {
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  position: relative;
+  z-index: 5;
+}
+
+.navbar h2 {
+  color: #ffd166;
+  font-size: 23px;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+}
+
+.controls button {
+  padding: 10px 16px;
+  border: 1px solid #ffd166;
+  border-radius: 25px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  background: #ffd166;
+  color: #07152e;
+}
+
+/* Hero */
+
+.hero {
+  text-align: center;
+  padding: 90px 20px 45px;
+  position: relative;
+  z-index: 2;
+}
+
+.subtitle {
+  color: #ffd166;
+  letter-spacing: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 6vw, 65px);
+  color: #fff;
+  margin: 20px 0;
+  text-shadow: 0 0 20px #f5c15d;
+}
+
+.hero p {
+  color: #d8e4f3;
+  font-size: 16px;
+}
+
+.explore-btn {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 14px 30px;
+  background: #d62839;
+  color: white;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.explore-btn:hover {
+  background: #ffd166;
+  color: #07152e;
+  transform: translateY(-4px);
+}
+
+/* Christmas tree */
+
+.village-scene {
+  text-align: center;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.big-tree {
+  font-size: 110px;
+  animation: treeMove 3s infinite alternate;
+}
+
+.tree-text {
+  color: #ffd166;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.glow {
+  box-shadow: 0 0 18px rgba(255, 209, 102, 0.55);
+}
+
+@keyframes treeMove {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+/* Houses */
+
+.houses-section {
+  padding: 65px 7%;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.houses-section h2 {
+  font-size: 30px;
+  color: #ffd166;
+  margin-bottom: 12px;
+}
+
+.houses-section > p {
+  color: #d8e4f3;
+  margin-bottom: 40px;
+}
+
+.house-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.house-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 209, 102, 0.3);
+  padding: 35px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.house-card:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #ffd166;
+}
+
+.house-emoji {
+  font-size: 65px;
+  margin-bottom: 15px;
+}
+
+.house-card h3 {
+  color: #ffd166;
+  margin-bottom: 12px;
+}
+
+.house-card p {
+  color: #d8e4f3;
+  font-size: 14px;
+  min-height: 45px;
+}
+
+.house-card button,
+.wish-section button,
+.house-modal > button:last-child {
+  margin-top: 20px;
+  padding: 11px 22px;
+  background: #d62839;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.house-card button:hover,
+.wish-section button:hover,
+.house-modal > button:last-child:hover {
+  background: #ffd166;
+  color: #07152e;
+}
+
+/* Christmas wishes */
+
+.wish-section {
+  text-align: center;
+  padding: 65px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  position: relative;
+  z-index: 2;
+}
+
+.wish-section h2 {
+  color: #ffd166;
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.wish-section p {
+  color: #d8e4f3;
+}
+
+.surprise {
+  margin-top: 25px;
+  color: #ffd166;
+  animation: appear 0.5s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Modal */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 10;
+}
+
+.house-modal {
+  width: 100%;
+  max-width: 420px;
+  background: #102d4c;
+  border: 2px solid #ffd166;
+  border-radius: 25px;
+  padding: 40px 25px;
+  text-align: center;
+  position: relative;
+  animation: appear 0.3s ease;
+}
+
+.close-btn {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.modal-emoji {
+  font-size: 75px;
+}
+
+.house-modal h2 {
+  color: #ffd166;
+  margin: 15px 0;
+}
+
+.house-modal p {
+  color: #d8e4f3;
+}
+
+.house-modal h3 {
+  font-size: 17px;
+  margin-top: 20px;
+}
+
+/* Snowfall */
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.snow span {
+  position: absolute;
+  top: -30px;
+  color: white;
+  opacity: 0.7;
+  font-size: 18px;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+/* Footer */
+
+footer {
+  text-align: center;
+  padding: 35px 15px;
+  background: #050e20;
+  position: relative;
+  z-index: 2;
+}
+
+footer h2 {
+  color: #ffd166;
+  font-size: 22px;
+}
+
+footer p {
+  color: #d8e4f3;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .navbar {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .house-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero {
+    padding-top: 60px;
+  }
+
+  .houses-section h2 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 500px) {
+  .house-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .navbar h2 {
+    font-size: 20px;
+  }
+
+  .big-tree {
+    font-size: 85px;
+  }
+}
